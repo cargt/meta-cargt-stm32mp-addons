@@ -1,5 +1,5 @@
 #@TYPE: Machine
-#@NAME: stm32mp15-eval-00365v3
+#@NAME: stm32mp15-eval-mx
 #@DESCRIPTION: [STM32CubeMX-EXAMPLE] STM32MP157F-EV1 board ONLY with Trusted boot and SDcard support
 #@NEEDED_BSPLAYERS: layers/meta-openembedded/meta-oe layers/meta-openembedded/meta-python
 
@@ -52,6 +52,12 @@ MACHINE_FEATURES += "${@'gpu' if d.getVar('ACCEPT_EULA_'+d.getVar('MACHINE')) ==
 MACHINE_FEATURES += "m4copro"
 
 # =========================================================================
+# U-BOOT extlinux.conf
+# =========================================================================
+# Set the devicetree to load to boot
+UBOOT_EXTLINUX_FDT = "/${CUBEMX_DTB}.dtb"
+
+# =========================================================================
 # Flashlayout
 # =========================================================================
 # Set the FLASHLAYOUT_TYPE_LABELS for 'extensible' to CUBEMX_DTB
@@ -102,7 +108,7 @@ KERNEL_MODULE_AUTOLOAD += "goodix"
 # CubeMX Project Config
 # =========================================================================
 # Assign CubeMX Board devicetree and project path name
-CUBEMX_DTB = "stm32mp157f-my-demo-00365v3"
+CUBEMX_DTB = "stm32mp157f-my-demo-mx"
 CUBEMX_PROJECT = "mx/my-demo"
 CUBEMX_PROJECT_NAME = "my-demo"
 
