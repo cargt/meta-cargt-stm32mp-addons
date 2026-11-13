@@ -12,18 +12,19 @@
 
 #include <dt-bindings/pinctrl/stm32-pinfunc.h>
 #include <dt-bindings/clock/stm32mp25-clksrc.h>
+#include <dt-bindings/gpio/gpio.h>
 #include "stm32mp257.dtsi"
-#include "stm32mp25xf.dtsi"
 #include "stm32mp257f-cargt-00395-02-00365-rcc.dtsi"
 #include "stm32mp257f-cargt-00395-02-00365-resmem.dtsi"
 #include "stm32mp257f-cargt-00395-02-00365-rif.dtsi"
+#include "stm32mp25xf.dtsi"
 #include "stm32mp25xxak-pinctrl.dtsi"
 
 /* USER CODE BEGIN includes */
-#include <dt-bindings/soc/stm32mp25-rif.h>
-#include <dt-bindings/soc/stm32mp25-risab.h>
-#include <dt-bindings/soc/stm32mp25-risaf.h>
-#include <dt-bindings/soc/stm32mp25-rifsc.h>
+#include <dt-bindings/firewall/stm32mp25-rif.h>
+#include <dt-bindings/firewall/stm32mp25-risab.h>
+#include <dt-bindings/firewall/stm32mp25-risaf.h>
+#include <dt-bindings/firewall/stm32mp25-rifsc.h>
 #include <dt-bindings/mfd/st,stpmic2.h>
 #include <dt-bindings/soc/stm32mp-provisioning.h>
 #include <dt-bindings/regulator/st,stm32mp25-regulator.h>
@@ -149,6 +150,7 @@
 	#size-cells = <0>;
 
 	pmic2: stpmic2@33 {
+		system-power-controller;
 		compatible = "st,stpmic2";
 		reg = <0x33>;
 		interrupts-extended = <&exti1 52 IRQ_TYPE_EDGE_FALLING>;
@@ -408,6 +410,14 @@
 
 	/* USER CODE BEGIN ipcc1 */
 	/* USER CODE END ipcc1 */
+};
+
+&hsem {
+	status = "okay";
+};
+
+&ipcc2 {
+	status = "okay";
 };
 
 &iwdg1 {
