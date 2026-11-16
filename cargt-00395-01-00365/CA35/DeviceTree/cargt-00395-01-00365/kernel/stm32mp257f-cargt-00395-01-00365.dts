@@ -1212,8 +1212,8 @@
 	status = "okay";
 
 	/* USER CODE BEGIN lpuart1 */
-	/delete-property/dmas;
-	/delete-property/dma-names;
+	/* Keep the HPDMA rx/tx from stm32mp251.dtsi: without DMA the BT UART
+	 * overran at 3 Mbaud during boot and the IW610 BT setup failed. */
 	uart-has-rtscts;
 	bluetooth {
 		compatible = "nxp,88w8987-bt";
