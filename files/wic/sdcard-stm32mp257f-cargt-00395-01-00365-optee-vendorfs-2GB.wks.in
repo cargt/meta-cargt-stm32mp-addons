@@ -37,7 +37,10 @@ part vendorfs-b --source empty --ondisk mmcblk --fstype=ext4 --label vendorfs-b 
 # UBOOT_EXTLINUX_ROOT in the machine conf) - neither PARTLABEL nor
 # PARTUUID work here, since both eMMC and SD card carry a partition
 # named "rootfs-a" - so no fixed UUID needs forcing here.
-part rootfs-a --source rootfs --ondisk mmcblk --fstype=ext4 --label rootfs-a
+# Both slots are a fixed 3G, like the eMMC slots: a RAUC bundle's
+# rootfs.ext4 may be up to IMAGE_ROOTFS_MAXSIZE (STM32MP_ROOTFS_SIZE,
+# 3 GiB), and it has to fit whichever slot it is installed into.
+part rootfs-a --source rootfs --ondisk mmcblk --fstype=ext4 --label rootfs-a --fixed-size 3G
 part rootfs-b --source empty --ondisk mmcblk --fstype=ext4 --label rootfs-b --fixed-size 3G
 # Userfs (shared - not duplicated for A/B)
 part userfs --source rawcopy --sourceparams="file=st-image-userfs-${DISTRO}-${MACHINE}.userfs.ext4" --ondisk mmcblk --fstype=ext4 --label userfs --fixed-size 256M
