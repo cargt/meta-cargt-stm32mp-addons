@@ -20,7 +20,6 @@
 #include <dt-bindings/gpio/gpio.h>
 #include <dt-bindings/input/input.h>
 #include <dt-bindings/leds/common.h>
-#include <dt-bindings/rtc/rtc-stm32.h>
 #include <dt-bindings/usb/pd.h>
 /* USER CODE END includes */
 
@@ -39,8 +38,8 @@
 	/* USER CODE BEGIN root */
 	aliases {
 		serial0 = &usart2;
-		ethernet0 = &eth1;
-		ethernet1 = &eth2;
+		ethernet0 = &ethernet1;
+		ethernet1 = &ethernet2;
 		mmc0 = &sdmmc1;
 		mmc1 = &sdmmc2;
 	};
@@ -92,20 +91,12 @@
 			bias-disable;
 			drive-push-pull;
 			slew-rate = <2>;
-			st,io-clk-edge = <0>;
-			st,io-retime = <0>;
-			st,io-delay-path = <0>;
-			st,io-delay = <0>;
 		};
 		pins2 {
 			pinmux = <STM32_PINMUX('F', 2, AF10)>; /* ETH1_MDIO */
 			bias-disable;
 			drive-push-pull;
 			slew-rate = <0>;
-			st,io-clk-edge = <0>;
-			st,io-retime = <0>;
-			st,io-delay-path = <0>;
-			st,io-delay = <0>;
 		};
 	};
 
@@ -125,10 +116,7 @@
 					 <STM32_PINMUX('H', 13, AF10)>; /* ETH1_RGMII_RXD3 */
 			bias-disable;
 			drive-push-pull;
-			st,io-clk-edge = <1>;
-			st,io-retime = <1>;
-			st,io-delay-path = <0>;
-			st,io-delay = <0>;
+			st,io-sync = "data on both edges";
 		};
 		pins2 {
 			pinmux = <STM32_PINMUX('A', 13, AF10)>, /* ETH1_RGMII_TX_CTL */
@@ -139,30 +127,19 @@
 			bias-disable;
 			drive-push-pull;
 			slew-rate = <2>;
-			st,io-clk-edge = <1>;
-			st,io-retime = <1>;
-			st,io-delay-path = <0>;
-			st,io-delay = <0>;
+			st,io-sync = "data on both edges";
 		};
 		pins3 {
 			pinmux = <STM32_PINMUX('A', 14, AF10)>; /* ETH1_RGMII_RX_CLK */
 			bias-disable;
 			drive-push-pull;
 			slew-rate = <0>;
-			st,io-clk-edge = <0>;
-			st,io-retime = <0>;
-			st,io-delay-path = <0>;
-			st,io-delay = <0>;
 		};
 		pins4 {
 			pinmux = <STM32_PINMUX('C', 0, AF12)>; /* ETH1_RGMII_GTX_CLK */
 			bias-disable;
 			drive-push-pull;
 			slew-rate = <1>;
-			st,io-clk-edge = <0>;
-			st,io-retime = <0>;
-			st,io-delay-path = <0>;
-			st,io-delay = <0>;
 		};
 	};
 
@@ -189,20 +166,12 @@
 			bias-disable;
 			drive-push-pull;
 			slew-rate = <0>;
-			st,io-clk-edge = <0>;
-			st,io-retime = <0>;
-			st,io-delay-path = <0>;
-			st,io-delay = <0>;
 		};
 		pins2 {
 			pinmux = <STM32_PINMUX('C', 6, AF10)>; /* ETH2_MDC */
 			bias-disable;
 			drive-push-pull;
 			slew-rate = <2>;
-			st,io-clk-edge = <0>;
-			st,io-retime = <0>;
-			st,io-delay-path = <0>;
-			st,io-delay = <0>;
 		};
 	};
 
@@ -223,10 +192,7 @@
 			bias-disable;
 			drive-push-pull;
 			slew-rate = <2>;
-			st,io-clk-edge = <1>;
-			st,io-retime = <1>;
-			st,io-delay-path = <0>;
-			st,io-delay = <0>;
+			st,io-sync = "data on both edges";
 		};
 		pins2 {
 			pinmux = <STM32_PINMUX('C', 3, AF10)>, /* ETH2_RGMII_RX_CTL */
@@ -236,30 +202,19 @@
 					 <STM32_PINMUX('G', 0, AF10)>; /* ETH2_RGMII_RXD0 */
 			bias-disable;
 			drive-push-pull;
-			st,io-clk-edge = <1>;
-			st,io-retime = <1>;
-			st,io-delay-path = <0>;
-			st,io-delay = <0>;
+			st,io-sync = "data on both edges";
 		};
 		pins3 {
 			pinmux = <STM32_PINMUX('F', 6, AF10)>; /* ETH2_RGMII_RX_CLK */
 			bias-disable;
 			drive-push-pull;
 			slew-rate = <0>;
-			st,io-clk-edge = <0>;
-			st,io-retime = <0>;
-			st,io-delay-path = <0>;
-			st,io-delay = <0>;
 		};
 		pins4 {
 			pinmux = <STM32_PINMUX('F', 7, AF10)>; /* ETH2_RGMII_GTX_CLK */
 			bias-disable;
 			drive-push-pull;
 			slew-rate = <1>;
-			st,io-clk-edge = <0>;
-			st,io-retime = <0>;
-			st,io-delay-path = <0>;
-			st,io-delay = <0>;
 		};
 	};
 
@@ -702,9 +657,7 @@
 	status = "okay";
 
 	/* USER CODE BEGIN combophy */
-	clocks = <&rcc CK_BUS_USB3PCIEPHY>, <&rcc CK_KER_USB3PCIEPHY>;
-	clock-names = "apb-clk", "ker-clk";
-	st,rx_equalizer = <1>;	
+	st,rx-equalizer = <1>;	
 	/* USER CODE END combophy */
 };
 
@@ -758,7 +711,7 @@
 	/* USER CODE END dsi */
 };
 
-&eth1 {
+&ethernet1 {
 	pinctrl-names = "default", "sleep";
 	pinctrl-0 = <&eth1_mdio_pins_mx>, <&eth1_rgmii_pins_mx>;
 	pinctrl-1 = <&eth1_mdio_sleep_pins_mx>, <&eth1_rgmii_sleep_pins_mx>;
@@ -768,11 +721,10 @@
 	phy-mode = "rgmii-id";
 	max-speed = <1000>;
 	phy-handle = <&phy1_eth1>;
-	st,eth-ptp-from-rcc;
 	st,eth-clk-sel;
 	snps,ext-systime;
 
-	mdio1 {
+	mdio {
 		#address-cells = <1>;
 		#size-cells = <0>;
 		compatible = "snps,dwmac-mdio";
@@ -789,7 +741,7 @@
 	/* USER CODE END eth1 */
 };
 
-&eth2 {
+&ethernet2 {
 	pinctrl-names = "default", "sleep";
 	pinctrl-0 = <&eth2_mdio_pins_mx>, <&eth2_rgmii_pins_mx>;
 	pinctrl-1 = <&eth2_mdio_sleep_pins_mx>, <&eth2_rgmii_sleep_pins_mx>;
@@ -799,11 +751,10 @@
 	phy-mode = "rgmii-id";
 	max-speed = <1000>;
 	phy-handle = <&phy1_eth2>;
-	st,eth-ptp-from-rcc;
 	st,eth-clk-sel;
 	snps,ext-systime;
 
-	mdio1 {
+	mdio {
 		#address-cells = <1>;
 		#size-cells = <0>;
 		compatible = "snps,dwmac-mdio";
@@ -812,7 +763,8 @@
 			reset-gpios =  <&pca9555_20 1 GPIO_ACTIVE_LOW>;
 			reset-assert-us = <10000>;
 			reset-deassert-us = <80000>;
-			realtek,eee-disable;
+			eee-broken-100tx;
+			eee-broken-1000t;
 			reg = <1>;
 		};
 	};	
@@ -1061,7 +1013,6 @@
 	status = "okay";
 
 	/* USER CODE BEGIN ltdc */
-	default-on;
 	rotation-memory = <&ltdc_sec_rotation>;
 
 	port {
@@ -1086,7 +1037,6 @@
 	status = "okay";
 
 	/* USER CODE BEGIN lvds */
-	default-on;
 	vdd-supply =  <&scmi_vddcore>;
 	vdda18-supply = <&scmi_v1v8>;
 

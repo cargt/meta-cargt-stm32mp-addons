@@ -48,6 +48,10 @@ autogenerate_conf_for_external_dt_cubemx() {
                 soc_package=$(echo ${devicetree} | cut -d'-' -f1 | awk '{print substr($0,length,1)}')
             done
             echo "flavor_dts_file-${supported}-CUBEMX = ${dtb_by_soc}" >> ${WORKDIR}/conf.external_dt
+            if [ "${soc}" = "stm32mp15" ]; then
+                # Configure for CFG_STM32MP15_HUK to enable use of a HUK read from BSEC fuses
+                echo "flavorlist-MP15-HUK-DT += \$(flavor_dts_file-${supported}-CUBEMX)" >> ${WORKDIR}/conf.external_dt
+            fi
             if [ "${soc}" = "stm32mp13" ] || [ "${soc}" = "stm32mp15" ]; then
                 # Configure SOC PACKAGE (MP13 and MP15 only):
                 #   - a: no crypt
@@ -57,6 +61,8 @@ autogenerate_conf_for_external_dt_cubemx() {
                 if [ "${soc_package}" = "a" ] || [ "${soc_package}" = "d" ]; then
                     echo "flavorlist-no_cryp = \$(flavor_dts_file-${supported}-CUBEMX)" >> ${WORKDIR}/conf.external_dt
                 fi
+                # Specific configuration for power
+                echo "flavorlist-MP1-PWR-OSTL += \$(flavor_dts_file-${supported}-CUBEMX)" >> ${WORKDIR}/conf.external_dt
             fi
             # Configure platform specific ddr size
             case ${CUBEMX_BOARD_DDR_SIZE} in

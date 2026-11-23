@@ -1,5 +1,5 @@
 #@TYPE: Machine
-#@NAME: stm32mp13-disco-00365v3
+#@NAME: stm32mp13-disco-mx
 #@DESCRIPTION: [STM32CubeMX-EXAMPLE] STM32MP135F-DK board ONLY with Optee boot and SDcard support
 #@NEEDED_BSPLAYERS: layers/meta-openembedded/meta-oe layers/meta-openembedded/meta-python
 
@@ -49,6 +49,12 @@ STM32MP_DT_FILES_SPINAND   += "${CUBEMX_DTB}"
 MACHINE_FEATURES += "splashscreen"
 MACHINE_FEATURES += "watchdog"
 MACHINE_FEATURES += "nosmp"
+
+# =========================================================================
+# U-BOOT extlinux.conf
+# =========================================================================
+# Set the devicetree to load to boot
+UBOOT_EXTLINUX_FDT = "/${CUBEMX_DTB}.dtb"
 
 # =========================================================================
 # Flashlayout
@@ -102,7 +108,7 @@ WIFI_LIST += "linux-firmware-addons-bcm43xx"
 # CubeMX Project Config
 # =========================================================================
 # Assign CubeMX Board devicetree and project path name
-CUBEMX_DTB = "stm32mp135f-my-demo-00365v3"
+CUBEMX_DTB = "stm32mp135f-my-demo-mx"
 CUBEMX_PROJECT = "mx/my-demo"
 CUBEMX_PROJECT_NAME = "my-demo"
 

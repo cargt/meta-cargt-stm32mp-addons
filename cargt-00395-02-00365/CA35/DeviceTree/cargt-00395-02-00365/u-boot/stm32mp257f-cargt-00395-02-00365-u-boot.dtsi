@@ -82,5 +82,37 @@
 &scmi_vdd_sdcard {
 	bootph-all;
 };
+/*
+ * U-Boot 2026.04 no longer tags the SoC nodes for pre-relocation in
+ * stm32mp25-u-boot.dtsi; ST moved the tags into each board .dts (see
+ * stm32mp257f-ev1.dts). Without them the console pinctrl/gpio/rcc/scmi
+ * devices are not bound before relocation, U-Boot finds no serial driver,
+ * stops, and the OP-TEE watchdog resets the board.
+ */
+&bsec { bootph-all; };
+&gpioa { bootph-all; };
+&gpiob { bootph-all; };
+&gpioc { bootph-all; };
+&gpiod { bootph-all; };
+&gpioe { bootph-all; };
+&gpiof { bootph-all; };
+&gpiog { bootph-all; };
+&gpioh { bootph-all; };
+&gpioi { bootph-all; };
+&gpioj { bootph-all; };
+&gpiok { bootph-all; };
+&gpioz { bootph-all; };
+&ltdc { bootph-some-ram; };
+&lvds { bootph-all; };
+&optee { bootph-all; };
+&pinctrl { bootph-all; };
+&pinctrl_z { bootph-all; };
+&psci { bootph-all; };
+&rcc { bootph-all; };
+&rifsc { bootph-all; };
+&scmi { bootph-all; };
+&scmi_clk { bootph-all; };
+&scmi_reset { bootph-all; };
+&syscfg { bootph-all; };
 /* USER CODE END addons */
 
